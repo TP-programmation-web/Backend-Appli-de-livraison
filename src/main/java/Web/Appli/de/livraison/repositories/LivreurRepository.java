@@ -1,0 +1,15 @@
+package Web.Appli.de.livraison.repositories;
+
+import Web.Appli.de.livraison.models.Livreur;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface LivreurRepository extends JpaRepository<Livreur, String> {
+
+    Optional<Livreur> findByEmail(String email);
+
+    boolean existsByEmail(String email);
+}
