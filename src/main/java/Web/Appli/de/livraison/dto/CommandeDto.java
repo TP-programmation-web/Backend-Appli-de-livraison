@@ -29,4 +29,18 @@ public class CommandeDto {
     private LocalDateTime dateDebutLivraison;
     private LocalDateTime dateFinLivraison;
     private Long dureeLivraisonMinutes;
+
+    // Méthode pour calculer le total automatiquement
+    public Double getTotal() {
+        if (total != null && total > 0) {
+            return total;
+        }
+        // Calculer depuis les articles
+        if (articles != null && !articles.isEmpty()) {
+            return articles.stream()
+                    .mapToDouble(a -> a.getPrix() * a.getQuantite())
+                    .sum();
+        }
+        return 0.0;
+    }
 }

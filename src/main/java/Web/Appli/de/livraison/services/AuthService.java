@@ -15,31 +15,24 @@ import org.springframework.stereotype.Service;
 public class AuthService {
 
     private final LivreurRepository livreurRepository;
-    private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;  // ← Doit être injecté
     private final JwtService jwtService;
 
     public LoginResponse login(LoginRequest request) {
-        log.info("Tentative de connexion pour l'email: {}", request.getEmail());
-
         Livreur livreur = livreurRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new InvalidCredentialsException("Identifiants invalides"));
 
         if (!passwordEncoder.matches(request.getPassword(), livreur.getPassword())) {
-            log.warn("Mot de passe incorrect pour l'email: {}", request.getEmail());
+            log.error("Mot de passe incorrect. Reçu: {}, DB: {}",
+                    request.getPassword(), livreur.getPassword());
             throw new InvalidCredentialsException("Identifiants invalides");
         }
 
-
         String token = jwtService.generateToken(livreur.getEmail(), livreur.getId());
-
-        LivreurDto livreurDto = mapToDto(livreur);
-
-        log.info("Connexion réussie pour le livreur: {} {}", livreur.getPrenom(), livreur.getNom());
 
         return LoginResponse.builder()
                 .token(token)
-                .type("Bearer")
-                .livreur(livreurDto)
+                .livreur(mapToDto(livreur))
                 .build();
     }
 

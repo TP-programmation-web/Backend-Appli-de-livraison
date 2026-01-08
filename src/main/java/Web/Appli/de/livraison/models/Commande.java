@@ -67,7 +67,7 @@ public class Commande {
     private String raisonEchec; // Pour les échecs de livraison
 
     @Lob
-    @Column(name = "photo_confirmation", columnDefinition = "BLOB")
+    @Column(name = "photo_confirmation", columnDefinition = "LONGBLOB")
     private byte[] photoConfirmation; // Photo de confirmation de livraison
 
     @Column(name = "date_debut_livraison")
